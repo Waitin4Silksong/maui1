@@ -1,0 +1,51 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PizzaConstructor.RecieptPage"
+             Title="Чек">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Ваш чек" FontSize="28" HorizontalOptions="Center"/>
+
+        <Label x:Name="OrderNumberLabel"
+               FontSize="18"
+               HorizontalOptions="Center"
+               TextColor="Gray"/>
+
+        <!-- Час оформлення -->
+        <Label x:Name="TimeLabel"
+               FontSize="16"
+               HorizontalOptions="Center"
+               TextColor="Gray"/>
+
+        <!-- Час доставки -->
+        <Label x:Name="DeliveryTimeLabel"
+               FontSize="16"
+               HorizontalOptions="Center"
+               TextColor="Gray"/>
+
+        <Label x:Name="SizeLabel"
+               FontSize="18"
+               HorizontalOptions="Center"/>
+
+        <CollectionView x:Name="RecieptView" HeightRequest="250">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <HorizontalStackLayout>
+                        <Label Text="{Binding Name}" WidthRequest="150"/>
+                        <Label Text="{Binding Price, StringFormat='{0} грн'}"/>
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label x:Name="TotalLabel"
+               FontSize="20"
+               HorizontalOptions="Center"
+               FontAttributes="Bold"/>
+
+        <Button Text="Назад"
+                Clicked="Back_Clicked"
+                BackgroundColor="DarkRed"
+                TextColor="White"/>
+    </VerticalStackLayout>
+</ContentPage>
